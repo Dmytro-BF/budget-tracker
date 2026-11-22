@@ -8,3 +8,9 @@
 ```
 python -m budget_tracker add expense 250 Їжа --date 2026-11-20 --note "обід"
 ```
+
+## Тестування
+
+```
+python -m pytest --cov=budget_tracker
+```
