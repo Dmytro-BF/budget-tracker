@@ -1,0 +1,35 @@
+name: CI - Автоматичне тестування
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    steps:
+      # Крок 1: клонуємо репозиторій
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      # Крок 2: Python з кешем pip
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      # Крок 3: запуск тестів із покриттям (падає з exit code != 0, якщо тест не пройшов)
+      - name: Run unit tests
+        run: python -m pytest --cov=budget_tracker --cov-report=xml
+      # Крок 4: артефакти звіту
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: coverage.xml
+          retention-days: 7
