@@ -1,0 +1,23 @@
+@startuml
+actor "Користувач" as U
+participant "CLI" as C
+participant "BudgetService" as S
+participant "validation" as V
+participant "JsonStorage" as D
+U -> C : add expense 250 "Їжа" 2026-11-20
+C -> S : add_transaction(EXPENSE, 250, "Їжа", day)
+activate S
+S -> V : validate_amount / category / day
+V --> S : результат перевірки
+alt дані коректні
+  S -> D : save(transactions)
+  D --> S : OK
+  S -> S : check_limit(category, day)
+  S --> C : Transaction (+ попередження)
+  C --> U : Витрату збережено, баланс оновлено
+else дані некоректні
+  S --> C : ValueError(повідомлення)
+  C --> U : Помилка: "Сума має бути додатною"
+end
+deactivate S
+@enduml

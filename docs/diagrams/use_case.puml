@@ -1,0 +1,34 @@
+@startuml
+left to right direction
+actor "Користувач" as U
+actor "Адміністратор" as A
+actor "Банк" as B
+rectangle BudgetTrack {
+  usecase "Додати витрату" as UC1
+  usecase "Додати дохід" as UC2
+  usecase "Переглянути баланс" as UC3
+  usecase "Редагувати / видалити транзакцію" as UC4
+  usecase "Керувати категоріями" as UC5
+  usecase "Задати місячний ліміт" as UC6
+  usecase "Переглянути звіт за категоріями" as UC7
+  usecase "Експортувати у CSV" as UC8
+  usecase "Створити резервну копію" as UC9
+  usecase "Імпортувати виписку" as UC10
+  usecase "Перевірити дані транзакції" as UC11
+  usecase "Попередити про перевищення ліміту" as UC12
+}
+U --> UC1
+U --> UC2
+U --> UC3
+U --> UC4
+U --> UC5
+U --> UC6
+U --> UC7
+U --> UC8
+A --> UC9
+A --> UC8
+B --> UC10
+UC1 ..> UC11 : <<include>>
+UC2 ..> UC11 : <<include>>
+UC12 ..> UC1 : <<extend>>
+@enduml

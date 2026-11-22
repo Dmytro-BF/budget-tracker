@@ -1,0 +1,45 @@
+@startuml
+enum TransactionKind {
+  INCOME
+  EXPENSE
+}
+class Transaction {
+  +id: int
+  +kind: TransactionKind
+  +amount: Decimal
+  +category: str
+  +day: date
+  +note: str
+  +signed_amount(): Decimal
+}
+class SpendingLimit {
+  +category: str
+  +monthly_amount: Decimal
+  +is_exceeded(spent: Decimal): bool
+}
+interface Storage {
+  +load(): list
+  +save(items: list): void
+}
+class JsonStorage {
+  -path: Path
+  +load(): list
+  +save(items: list): void
+}
+class BudgetService {
+  -transactions: list
+  -limits: dict
+  +add_transaction(...): Transaction
+  +remove_transaction(id: int): void
+  +balance(start: date, end: date): Decimal
+  +report_by_category(start: date, end: date): dict
+  +set_limit(category: str, amount: Decimal): void
+  +check_limit(category: str, day: date): bool
+}
+Transaction "*" --> "1" TransactionKind
+BudgetService o-- "0..*" Transaction
+BudgetService *-- "0..*" SpendingLimit
+BudgetService --> "1" Storage
+JsonStorage ..|> Storage
+BudgetService ..> validation : <<use>>
+@enduml
