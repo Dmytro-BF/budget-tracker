@@ -1,8 +1,8 @@
 """Бізнес-логіка BudgetTrack."""
-from datetime import date
 from decimal import Decimal
 
 from .models import Transaction, TransactionKind
+from .validation import validate_amount, validate_category, validate_day, validate_kind, validate_note
 
 
 class SpendingLimit:
@@ -18,38 +18,19 @@ class BudgetService:
         self.transactions = storage.load()
         self.limits = {}
 
+    def _next_id(self):
+        return max((t.id for t in self.transactions), default=0) + 1
+
     def add_transaction(self, kind, amount, category, day, note=""):
-        if kind is not None:
-            if amount is not None:
-                if amount > 0:
-                    if amount <= 1000000:
-                        if isinstance(category, str) and category.strip() != "":
-                            if day is not None:
-                                if day <= date.today():
-                                    if len(note) <= 200:
-                                        new_id = 1
-                                        if len(self.transactions) > 0:
-                                            new_id = max(t.id for t in self.transactions) + 1
-                                        t = Transaction(new_id, kind, Decimal(str(amount)), category.strip(), day, note)
-                                        self.transactions.append(t)
-                                        self.storage.save(self.transactions)
-                                        return t
-                                    else:
-                                        raise ValueError("Нотатка задовга")
-                                else:
-                                    raise ValueError("Дата в майбутньому")
-                            else:
-                                raise ValueError("Дату не вказано")
-                        else:
-                            raise ValueError("Категорія обов'язкова")
-                    else:
-                        raise ValueError("Сума перевищує допустиму")
-                else:
-                    raise ValueError("Сума має бути додатною")
-            else:
-                raise ValueError("Суму не вказано")
-        else:
-            raise ValueError("Тип операції не вказано")
+        validate_kind(kind)
+        value = validate_amount(amount)
+        name = validate_category(category)
+        validate_day(day)
+        validate_note(note)
+        t = Transaction(self._next_id(), kind, value, name, day, note)
+        self.transactions.append(t)
+        self.storage.save(self.transactions)
+        return t
 
     def balance(self, start=None, end=None):
         total = Decimal("0")
@@ -65,13 +46,9 @@ class BudgetService:
         return total
 
     def set_limit(self, category, amount):
-        if amount is None or amount <= 0:
-            raise ValueError("Сума має бути додатною")
-        if amount > 1000000:
-            raise ValueError("Сума перевищує допустиму")
-        if category is None or category.strip() == "":
-            raise ValueError("Категорія обов'язкова")
-        self.limits[category.strip()] = SpendingLimit(category.strip(), Decimal(str(amount)))
+        value = validate_amount(amount)
+        name = validate_category(category)
+        self.limits[name] = SpendingLimit(name, value)
 
     def check_limit(self, category, day):
         limit = self.limits.get(category)
