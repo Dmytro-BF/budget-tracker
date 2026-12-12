@@ -16,3 +16,10 @@ python -m budget_tracker add expense 250 Їжа --date 2026-11-20 --note "обі
 ```
 python -m pytest --cov=budget_tracker
 ```
+
+## Architecture
+
+- [BPMN: облік витрати з контролем ліміту](docs/diagrams/bpmn_expense.png)
+- [UML Use Case](docs/diagrams/use_case.png)
+- [UML Class](docs/diagrams/class.png)
+- [UML Sequence: додавання витрати](docs/diagrams/sequence_add_expense.png)
