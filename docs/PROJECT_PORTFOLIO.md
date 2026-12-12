@@ -6,8 +6,8 @@
 | Саприка Дмитро Дмитрович | Project Lead / Analyst / Developer / Tester |
 
 ## Репозиторій
-- GitHub: https://github.com/<ваш-логін>/budget-tracker
-- CI Status: ![CI Badge](https://github.com/<ваш-логін>/budget-tracker/actions/workflows/ci.yml/badge.svg)
+- GitHub: https://github.com/Dmytro-BF/budget-tracker
+- CI Status: ![CI Badge](https://github.com/Dmytro-BF/budget-tracker/actions/workflows/ci.yml/badge.svg)
 
 ## Артефакти за лабораторними роботами
 | ЛР | Тема | Документи/Артефакти | Посилання |

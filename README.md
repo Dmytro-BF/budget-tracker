@@ -1,6 +1,6 @@
 # BudgetTrack
 
-![CI](https://github.com/<ваш-логін>/budget-tracker/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Dmytro-BF/budget-tracker/actions/workflows/ci.yml/badge.svg)
 
 Застосунок для обліку особистого бюджету (доходи, витрати, ліміти, звіти).
 Навчальний наскрізний проєкт з дисципліни «Інженерія програмного забезпечення».
